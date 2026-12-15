@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="svGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="url(#svGrad)" />
+  <!-- Stylised S -->
+  <path d="M16.2 12.4C15.8 10.7 14.3 9.8 12.1 9.8C9.7 9.8 8.0 11.2 8.0 13.3C8.0 15.6 10.0 16.4 12.6 17.1C15.1 17.8 16.7 18.8 16.7 21.1C16.7 23.6 14.7 25.2 11.9 25.2C9.5 25.2 7.9 24.1 7.4 22.3"
+        stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Stylised V with subtle upward crest -->
+  <path d="M19.3 11.2L23.9 25.0L28.8 9.6"
+        stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M26.3 10.8L28.8 9.6L29.9 12.2"
+        stroke="#a3e635" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

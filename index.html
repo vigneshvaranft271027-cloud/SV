@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>StayVested — Loan Against Securities &amp; Margin-Call Shield (Option 1)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta name="description" content="StayVested lets Indian investors borrow against shares, mutual funds, and ETFs without selling them — with live margin buffer tracking and one-tap cures." />
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search).get("theme");
+        var t = (p === "dark" || p === "light") ? p : (localStorage.getItem("sv_theme") === "dark" ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-frame" id="appFrame">
+    <!-- Persistent Glassmorphic Topbar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="StayVested Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+              <path d="M16.2 12.4C15.8 10.7 14.3 9.8 12.1 9.8C9.7 9.8 8.0 11.2 8.0 13.3C8.0 15.6 10.0 16.4 12.6 17.1C15.1 17.8 16.7 18.8 16.7 21.1C16.7 23.6 14.7 25.2 11.9 25.2C9.5 25.2 7.9 24.1 7.4 22.3"
+                    stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M19.3 11.2L23.9 25.0L28.8 9.6"
+                    stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="28.8" cy="9.6" r="1.7" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>StayVested</strong>
+            <span class="demo-pill">SIMULATED DEMO</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Dark FinTech Pro / Light Neobank theme">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+          <span class="theme-label" id="themeLabel">Dark Pro</span>
+        </button>
+        <button type="button" class="ghost-btn" id="openTrustBtn" aria-haspopup="dialog">
+          Trust &amp; Info
+        </button>
+      </div>
+    </header>
+
+    <!-- Onboarding Progress Strip (A2 - A10) -->
+    <nav class="progress-wrap" id="progressWrap" aria-label="Application progress" hidden>
+      <div class="progress-inner">
+        <div class="progress-meta">
+          <span id="progressStepLabel">Step 1 of 7</span>
+          <span id="progressStepName">Sign up</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progressBar">
+          <div class="progress-fill" id="progressFill" style="width: 14%"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Viewport -->
+    <main id="appMain" class="app-main" tabindex="-1"></main>
+
+    <!-- Persistent Trust Footer -->
+    <footer class="app-footer">
+      <div class="footer-row">
+        <span>Lender: <strong id="footerLenderName">Narmada Bank Ltd. (Demo)</strong></span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="link-btn" id="footerPrivacyBtn">Privacy Notice</button>
+          <button type="button" class="link-btn" id="footerGrievanceBtn">Grievance &amp; Privacy Contact</button>
+        </div>
+      </div>
+      <p class="footer-note">
+        Course prototype by <strong>Vigneshvaran</strong> · Option 1: Fintech Lending App · Simulated data only · Zero StayVested fee to borrower.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Accessible Modal / Bottom Sheet -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Information</h2>
+        <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastEl" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="charts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
