@@ -1,0 +1,39 @@
+name: Update Live NSE & AMFI Market Prices
+
+on:
+  schedule:
+    # Every 30 minutes during NSE market hours (Mon-Fri, ~09:00-16:00 IST / 03:30-10:30 UTC)
+    - cron: "0,30 3-10 * * 1-5"
+    # Nightly AMFI NAV pickup (~22:30 IST / 17:00 UTC)
+    - cron: "0 17 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch live MF NAVs and NSE stock prices
+        run: python scripts/update_prices.py
+
+      - name: Commit and push updated prices.json if changed
+        run: |
+          if git diff --quiet prices.json; then
+            echo "No price changes to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add prices.json
+            git commit -m "chore: update live market prices"
+            git push
+          fi

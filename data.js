@@ -168,6 +168,48 @@
     baseValue: 300000
   };
 
+  const LIVE_FEED_META = {
+    isLive: false,
+    updatedAtLabel: "Simulated baseline",
+    assetCount: 0
+  };
+
+  async function loadLivePrices() {
+    try {
+      const resp = await fetch(`./prices.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) return false;
+      const data = await resp.json();
+      const assets = data && data.assets ? data.assets : {};
+      let updatedCount = 0;
+
+      const applyAsset = (target) => {
+        const a = assets[target.id];
+        if (a && Number(a.value) > 0) {
+          target.baseValue = Math.round(Number(a.value));
+          target.livePrice = Number(a.price);
+          target.units = Number(a.units);
+          target.priceSource = a.source || "Live Market Feed";
+          target.priceAsOf = a.asOf || "";
+          target.isLive = true;
+          updatedCount += 1;
+        }
+      };
+
+      SAMPLE_HOLDINGS.forEach(applyAsset);
+      applyAsset(SPARE_CURE_HOLDING);
+
+      if (updatedCount > 0) {
+        LIVE_FEED_META.isLive = true;
+        LIVE_FEED_META.updatedAtLabel = data.updatedAtLabel || "Live";
+        LIVE_FEED_META.assetCount = updatedCount;
+        return true;
+      }
+      return false;
+    } catch {
+      return false;
+    }
+  }
+
   // ------------------------------------------------------------
   // 3. Formatting & Portfolio Valuation Engine
   // ------------------------------------------------------------
@@ -372,6 +414,7 @@
   window.SVData = {
     DPDP_NOTICE_VERSION,
     PRIVACY_CONTACT,
+    LIVE_FEED_META,
     LENDERS,
     SAMPLE_HOLDINGS,
     SPARE_CURE_HOLDING,
@@ -380,6 +423,7 @@
     fmtTime,
     calcAgeYears,
     getDataRecipients,
+    loadLivePrices,
     getPortfolioMetrics,
     getSimulatedOdds,
     getAPR,

@@ -1,0 +1,54 @@
+{
+  "updatedAtIso": "2026-12-17T23:31:36+05:30",
+  "updatedAtLabel": "17 Dec 2026, 11:31 PM IST",
+  "assets": {
+    "h1": {
+      "price": 95.8963,
+      "units": 5735.0,
+      "value": 549965.28,
+      "asOf": "16-12-2026",
+      "source": "AMFI / MFAPI",
+      "live": true
+    },
+    "h2": {
+      "price": 292.9386,
+      "units": 853.0,
+      "value": 249876.63,
+      "asOf": "16-12-2026",
+      "source": "AMFI / MFAPI",
+      "live": true
+    },
+    "h5": {
+      "price": 119.116,
+      "units": 1260.0,
+      "value": 150086.16,
+      "asOf": "16-12-2026",
+      "source": "AMFI / MFAPI",
+      "live": true
+    },
+    "h_spare": {
+      "price": 67.7084,
+      "units": 4430.0,
+      "value": 299948.21,
+      "asOf": "16-12-2026",
+      "source": "AMFI / MFAPI",
+      "live": true
+    },
+    "h3": {
+      "price": 877.5,
+      "units": 171.0,
+      "value": 150052.5,
+      "asOf": "17-12-2026 15:39 IST",
+      "source": "NSE / Yahoo Finance",
+      "live": true
+    },
+    "h4": {
+      "price": 1095.2,
+      "units": 91.0,
+      "value": 99663.2,
+      "asOf": "17-12-2026 15:39 IST",
+      "source": "NSE / Yahoo Finance",
+      "live": true
+    }
+  }
+}

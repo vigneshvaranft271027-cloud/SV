@@ -4,6 +4,7 @@
   const {
     DPDP_NOTICE_VERSION,
     PRIVACY_CONTACT,
+    LIVE_FEED_META,
     LENDERS,
     SAMPLE_HOLDINGS,
     SPARE_CURE_HOLDING,
@@ -12,6 +13,7 @@
     fmtTime,
     calcAgeYears,
     getDataRecipients,
+    loadLivePrices,
     getPortfolioMetrics,
     getSimulatedOdds,
     getAPR,
@@ -643,7 +645,7 @@
           <div class="metric-box">
             <div class="metric-label">Sample Portfolio</div>
             <div class="metric-val num">${fmtLakh(pm.baseEligible)}</div>
-            <div class="small">Eligible MFs, ETFs &amp; Shares</div>
+            <div class="small">${LIVE_FEED_META.isLive ? `Live AMFI/NSE · ${esc(LIVE_FEED_META.updatedAtLabel)}` : "Eligible MFs, ETFs &amp; Shares"}</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">Comfort Credit Line</div>
@@ -1174,7 +1176,16 @@
             <button type="button" class="link-btn" id="clearAllHoldingsBtn">Clear</button>
           </div>
         </div>
-        <p class="small" style="margin:0 0 10px;">Illustrative sample holdings (demo only — not live brokerage data).</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <span class="small">
+            ${
+              LIVE_FEED_META.isLive
+                ? `Live NSE/AMFI valuations (${esc(LIVE_FEED_META.updatedAtLabel)}) on sample quantities.`
+                : "Illustrative sample holdings (demo fallback — offline or unserved)."
+            }
+          </span>
+          <button type="button" class="link-btn" id="refreshPricesA4Btn">↻ Refresh Prices</button>
+        </div>
 
         ${pm.holdings
           .map((h) => {
@@ -1184,7 +1195,10 @@
                   <div class="holding-top">
                     <div>
                       <div class="holding-name">${h.name}</div>
-                      <div class="holding-sub">${h.categoryLabel} · ${h.source}</div>
+                      <div class="holding-sub">
+                        ${h.categoryLabel} · ${h.source}
+                        ${h.isLive ? `<br/><span class="num">${h.units} units × ₹${h.livePrice} (${esc(h.priceSource)} · ${esc(h.priceAsOf)})</span>` : ""}
+                      </div>
                     </div>
                     <div style="text-align:right;">
                       <div class="num" style="font-weight:800; font-size:13.5px;">${fmtINR(h.baseValue)}</div>
@@ -1205,7 +1219,10 @@
                       <div class="num" style="font-weight:800; font-size:13.5px; flex-shrink:0;">${fmtINR(h.baseValue)}</div>
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:5px;">
-                      <span class="holding-sub" style="margin-top:0;">${h.categoryLabel} · ${h.source}</span>
+                      <span class="holding-sub" style="margin-top:0;">
+                        ${h.categoryLabel} · ${h.source}
+                        ${h.isLive ? `<br/><span class="num">${h.units} units × ₹${h.livePrice} (${esc(h.priceSource)} · ${esc(h.priceAsOf)})</span>` : ""}
+                      </span>
                       <span class="status-badge ${h.selected ? "status-green" : "status-amber"}" style="padding:2px 8px; font-size:11px;">
                         ${h.selected ? `✓ Pledge (${Math.round(h.capRate * 100)}% = ${fmtINR(h.maxLoan)})` : `Not Pledged (${Math.round(h.capRate * 100)}% Cap)`}
                       </span>
@@ -1261,6 +1278,11 @@
 
     document.getElementById("clearAllHoldingsBtn").addEventListener("click", () => {
       state.selectedHoldingIds = [];
+      render();
+    });
+    document.getElementById("refreshPricesA4Btn").addEventListener("click", async () => {
+      const ok = await loadLivePrices();
+      showToast(ok ? `Live prices refreshed (${LIVE_FEED_META.updatedAtLabel}).` : "Using simulated fallback prices.");
       render();
     });
 
@@ -1755,6 +1777,9 @@
 
               <p class="small" style="margin:10px 0 0;">
                 Current LTV: <strong class="num">${(status.currentLTV * 100).toFixed(1)}%</strong> vs Cap <strong class="num">${(status.blendedCapRatio * 100).toFixed(1)}%</strong> · Updated ${fmtTime(state.lastUpdated)}
+                <br/>
+                Feed: <strong>${LIVE_FEED_META.isLive ? `Live NSE/AMFI (${esc(LIVE_FEED_META.updatedAtLabel)})` : "Simulated demo"}</strong>
+                <button type="button" class="link-btn" id="refreshPricesDashBtn" style="margin-left:6px;">↻ Refresh</button>
               </p>
             `
               : `
@@ -1789,6 +1814,16 @@
         render();
       });
     });
+
+    const dashRefreshBtn = document.getElementById("refreshPricesDashBtn");
+    if (dashRefreshBtn) {
+      dashRefreshBtn.addEventListener("click", async () => {
+        const ok = await loadLivePrices();
+        state.lastUpdated = new Date();
+        showToast(ok ? `Live prices refreshed (${LIVE_FEED_META.updatedAtLabel}).` : "Using simulated fallback prices.");
+        render();
+      });
+    }
 
     const tabContainer = document.getElementById("dashTabContent");
     if (state.dashTab === "overview") renderDashOverview(tabContainer, status);
@@ -2360,4 +2395,16 @@
   } else {
     render();
   }
+
+  // Load latest live market prices from GitHub-hosted prices.json (non-blocking)
+  loadLivePrices().then((ok) => {
+    if (ok) {
+      if (params.get("demo") === "1" && state.marketDeltaPct === 0 && !state.loanRepaidClosed) {
+        const pm = getPortfolioMetrics(state, 0);
+        state.initialLoan = Math.round((pm.baseCap * 0.60) / 1000) * 1000;
+        state.loanBalance = state.initialLoan;
+      }
+      render();
+    }
+  });
 })();
