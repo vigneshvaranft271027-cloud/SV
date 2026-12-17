@@ -1,6 +1,6 @@
 # StayVested — Loan Against Securities & Margin-Call Shield
 
-**Option 1: Fintech Lending App Prototype** | Built by **Vigneshvaran** (Great Lakes PGPM Fintech)
+**Option 1: Fintech Lending App Prototype** | Built by **A B VIGNESHVARAN (FT271027)** (Great Lakes PGPM Fintech)
 
 A mobile-first (`360px`+) and desktop-responsive web prototype demonstrating how Indian retail investors can borrow against mutual funds, ETFs, and Group-1 equity shares without selling their investments — featuring a dual-theme UI (**Crisp Neobank Light** & **Dark FinTech Pro**), RBI/SEBI-aligned compliance flows, a live radial margin-call buffer gauge, and one-tap cure workflows.
 

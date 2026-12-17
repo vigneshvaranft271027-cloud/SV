@@ -374,7 +374,7 @@
       <div class="card-soft">
         <strong>About This Prototype</strong>
         <p class="small" style="margin:4px 0 0;">
-          Built by <strong>Vigneshvaran</strong> for Great Lakes PGPM Fintech (Option 1: Fintech Lending App Prototype). All KYC, pledge, and UPI steps are simulated for evaluation.
+          Built by <strong>A B VIGNESHVARAN (FT271027)</strong> for Great Lakes PGPM Fintech (Option 1: Fintech Lending App Prototype). All KYC, pledge, and UPI steps are simulated for evaluation.
         </p>
       </div>
       `
@@ -617,7 +617,7 @@
           Unlock instant liquidity against Indian mutual funds, ETFs, and Group-1 shares from a regulated lender — backed by a live margin-call buffer shield and 1-tap cures.
         </p>
         <div class="hero-meta-strip">
-          <span>Built by: <strong>Vigneshvaran</strong></span>
+          <span>Built by: <strong>A B VIGNESHVARAN · FT271027</strong></span>
           <span>Target user: <strong>Indian retail investor</strong></span>
         </div>
       </section>
@@ -1491,7 +1491,7 @@
           state.kycDone
             ? `<div class="callout callout-green" style="margin-bottom:10px;">
                  <span class="callout-icon">✓</span>
-                 <div><strong>KYC &amp; Bank Account Verified</strong><br/>Name matched: Vigneshvaran (Demo) · UPI active</div>
+                 <div><strong>KYC &amp; Bank Account Verified</strong><br/>Name matched: A B VIGNESHVARAN (Demo) · UPI active</div>
                </div>`
             : `<button type="button" class="btn btn-secondary" id="runKycBtn" style="margin-bottom:10px;">
                  ${state.kycMethod === "aadhaar_otp" ? "Verify Simulated Aadhaar OTP (654321)" : "Complete Simulated Video KYC"}
